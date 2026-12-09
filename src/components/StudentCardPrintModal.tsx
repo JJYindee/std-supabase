@@ -45,27 +45,27 @@ export default function StudentCardPrintModal({
         }
       `}</style>
 
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-        <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
+        <div className="w-full max-w-lg rounded-2xl border border-amber-500/40 bg-neutral-900 p-6 shadow-2xl">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-amber-300">
                 ตัวอย่างบัตรนักเรียน (ขนาดบัตร ATM)
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-neutral-400">
                 ขนาดมาตรฐาน 85.6 × 53.98 มม. (แนวนอน)
               </p>
             </div>
             <button
               onClick={onClose}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+              className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200 cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
           {/* Card Preview Container */}
-          <div className="flex justify-center rounded-xl bg-slate-100 py-6 px-4">
+          <div className="flex justify-center rounded-xl border border-neutral-800 bg-neutral-950 py-6 px-4">
             <div
               id="student-card-print-area"
               style={{ width: '85.6mm', height: '53.98mm' }}
@@ -161,14 +161,14 @@ export default function StudentCardPrintModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-2 text-sm font-medium text-neutral-200 hover:bg-neutral-700 cursor-pointer"
             >
               ปิด
             </button>
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-800 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-red-800 to-red-700 border border-amber-500/50 px-4 py-2 text-sm font-semibold text-amber-200 shadow-sm hover:from-red-700 hover:to-red-600 cursor-pointer"
             >
               <Printer className="h-4 w-4" />
               พิมพ์บัตรนักเรียน
