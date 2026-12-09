@@ -311,37 +311,37 @@ export default function Home() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-neutral-950">
-        <Loader2 className="h-8 w-8 animate-spin text-amber-400" />
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-neutral-950 px-4 text-neutral-100">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 text-slate-900">
         {toast && (
-          <div className="fixed top-4 right-4 z-50 flex items-center gap-2.5 rounded-lg border px-4 py-3 shadow-lg bg-neutral-900 border-amber-500/40">
+          <div className="fixed top-4 right-4 z-50 flex items-center gap-2.5 rounded-lg border px-4 py-3 shadow-lg bg-white border-slate-200">
             {toast.type === 'success' ? (
-              <CheckCircle2 className="h-5 w-5 text-amber-400 shrink-0" />
+              <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="h-5 w-5 text-red-500 shrink-0" />
+              <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />
             )}
-            <span className="text-sm font-medium text-neutral-100">
+            <span className="text-sm font-medium text-slate-800">
               {toast.message}
             </span>
           </div>
         )}
 
-        <div className="w-full max-w-md rounded-2xl border border-amber-500/40 bg-neutral-900 p-8 shadow-2xl">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
           <div className="mb-6 flex flex-col items-center text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-red-800 to-red-950 text-amber-300 border border-amber-400/60 shadow-sm">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
               <Lock className="h-6 w-6" />
             </div>
-            <h1 className="text-xl font-bold text-amber-300">
+            <h1 className="text-xl font-bold text-slate-900">
               ระบบจัดการข้อมูลนักศึกษา
             </h1>
-            <p className="mt-1 text-sm text-neutral-400">
+            <p className="mt-1 text-sm text-slate-500">
               {authMode === 'login'
                 ? 'กรุณาเข้าสู่ระบบเพื่อดูและจัดการข้อมูล'
                 : 'สร้างบัญชีใหม่เพื่อเข้าใช้งานระบบ'}
@@ -350,7 +350,7 @@ export default function Home() {
 
           <form onSubmit={handleAuthSubmit} className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-amber-200/90">
+              <label className="mb-1.5 block text-sm font-medium text-slate-700">
                 อีเมล
               </label>
               <input
@@ -359,12 +359,12 @@ export default function Home() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3.5 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-amber-200/90">
+              <label className="mb-1.5 block text-sm font-medium text-slate-700">
                 รหัสผ่าน
               </label>
               <input
@@ -374,14 +374,14 @@ export default function Home() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3.5 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={authSubmitting}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-red-800 to-red-700 border border-amber-500/50 px-4 py-2.5 text-sm font-semibold text-amber-200 shadow-sm transition hover:from-red-700 hover:to-red-600 disabled:opacity-60 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
             >
               {authSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -392,14 +392,14 @@ export default function Home() {
             </button>
           </form>
 
-          <div className="mt-5 text-center text-sm text-neutral-400">
+          <div className="mt-5 text-center text-sm text-slate-500">
             {authMode === 'login' ? (
               <>
                 ยังไม่มีบัญชีใช่ไหม?{' '}
                 <button
                   type="button"
                   onClick={() => setAuthMode('signup')}
-                  className="font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                  className="font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
                 >
                   สมัครสมาชิก
                 </button>
@@ -410,7 +410,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setAuthMode('login')}
-                  className="font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                  className="font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
                 >
                   เข้าสู่ระบบ
                 </button>
@@ -423,16 +423,16 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-4 right-4 z-50 flex items-center gap-2.5 rounded-lg border px-4 py-3 shadow-lg transition-all bg-neutral-900 border-amber-500/40">
+        <div className="fixed top-4 right-4 z-50 flex items-center gap-2.5 rounded-lg border px-4 py-3 shadow-lg transition-all bg-white border-slate-200">
           {toast.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5 text-amber-400 shrink-0" />
+            <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
           ) : (
-            <AlertCircle className="h-5 w-5 text-red-500 shrink-0" />
+            <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />
           )}
-          <span className="text-sm font-medium text-neutral-100">
+          <span className="text-sm font-medium text-slate-800">
             {toast.message}
           </span>
         </div>
@@ -440,28 +440,28 @@ export default function Home() {
 
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-red-950/70 via-neutral-900 to-neutral-900 p-5 sm:flex-row sm:items-center sm:justify-between shadow-lg">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-red-800 to-red-950 text-amber-300 border border-amber-400/60 shadow-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
               <Users className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-amber-300">
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
                 ระบบจัดการข้อมูลนักศึกษา
               </h1>
-              <p className="text-sm text-neutral-400">
-                เชื่อมต่อตาราง <code className="rounded bg-neutral-800 px-1.5 py-0.5 text-xs font-mono text-amber-300 border border-amber-500/20">public.student</code> บน Supabase
+              <p className="text-sm text-slate-500">
+                เชื่อมต่อตาราง <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs font-mono text-slate-700">public.student</code> บน Supabase
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-xs font-medium text-amber-200/90 bg-neutral-950/80 border border-amber-500/30 rounded-lg px-3 py-2">
+            <span className="text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-2">
               {session.user.email}
             </span>
             <button
               onClick={openCreateModal}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-red-800 to-red-700 border border-amber-500/50 px-4 py-2.5 text-sm font-semibold text-amber-200 shadow-sm transition hover:from-red-700 hover:to-red-600 active:scale-[0.99] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.99] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               เพิ่มนักศึกษา
@@ -469,7 +469,7 @@ export default function Home() {
             <button
               onClick={handleLogout}
               title="ออกจากระบบ"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-800 px-3.5 py-2.5 text-sm font-medium text-neutral-200 shadow-sm transition hover:bg-neutral-700 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
               ออกจากระบบ
@@ -480,37 +480,37 @@ export default function Home() {
         {/* Search & Stats Bar */}
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-400/70" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ค้นหาชื่อ, เบอร์โทร, หรือรหัส..."
-              className="w-full rounded-lg border border-neutral-700 bg-neutral-900 py-2 pl-9 pr-4 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             />
           </div>
-          <div className="text-sm text-neutral-400">
-            ทั้งหมด <span className="font-semibold text-amber-300">{filteredStudents.length}</span> รายการ
+          <div className="text-sm text-slate-500">
+            ทั้งหมด <span className="font-semibold text-slate-900">{filteredStudents.length}</span> รายการ
           </div>
         </div>
 
         {/* Table Card */}
-        <div className="overflow-hidden rounded-xl border border-amber-500/30 bg-neutral-900 shadow-xl">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           {loading ? (
-            <div className="flex flex-col items-center justify-center py-16 text-neutral-400">
-              <Loader2 className="mb-2 h-7 w-7 animate-spin text-amber-400" />
+            <div className="flex flex-col items-center justify-center py-16 text-slate-500">
+              <Loader2 className="mb-2 h-7 w-7 animate-spin text-indigo-600" />
               <p className="text-sm">กำลังโหลดข้อมูลนักศึกษา...</p>
             </div>
           ) : filteredStudents.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 text-neutral-400">
-              <Users className="mb-2 h-10 w-10 text-neutral-600" />
-              <p className="text-sm font-medium text-neutral-300">
+            <div className="flex flex-col items-center justify-center py-16 text-slate-500">
+              <Users className="mb-2 h-10 w-10 text-slate-300" />
+              <p className="text-sm font-medium text-slate-700">
                 {searchQuery ? 'ไม่พบข้อมูลที่ค้นหา' : 'ยังไม่มีข้อมูลนักศึกษา'}
               </p>
               {!searchQuery && (
                 <button
                   onClick={openCreateModal}
-                  className="mt-3 text-sm font-medium text-amber-400 hover:text-amber-300 cursor-pointer"
+                  className="mt-3 text-sm font-medium text-indigo-600 hover:text-indigo-700 cursor-pointer"
                 >
                   + เพิ่มนักศึกษาคนแรก
                 </button>
@@ -520,7 +520,7 @@ export default function Home() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-amber-500/30 bg-neutral-950/80 text-xs font-semibold uppercase tracking-wider text-amber-400">
+                  <tr className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <th className="px-5 py-3.5">รหัส (sid)</th>
                     <th className="px-5 py-3.5">รูปภาพ</th>
                     <th className="px-5 py-3.5">ชื่อ-นามสกุล</th>
@@ -529,13 +529,13 @@ export default function Home() {
                     <th className="px-5 py-3.5 text-right">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-800">
+                <tbody className="divide-y divide-slate-100">
                   {filteredStudents.map((student) => (
                     <tr
                       key={student.sid}
-                      className="transition hover:bg-red-950/25"
+                      className="transition hover:bg-slate-50/70"
                     >
-                      <td className="px-5 py-3.5 font-mono text-xs font-medium text-amber-400/90">
+                      <td className="px-5 py-3.5 font-mono text-xs font-medium text-slate-500">
                         #{student.sid}
                       </td>
                       <td className="px-5 py-3.5">
@@ -543,21 +543,21 @@ export default function Home() {
                           <img
                             src={student.Image}
                             alt={student.sname}
-                            className="h-10 w-10 rounded-full object-cover border border-amber-500/50"
+                            className="h-10 w-10 rounded-full object-cover border border-slate-200"
                           />
                         ) : (
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-800 text-amber-400/60 border border-amber-500/30">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-400 border border-slate-200">
                             <ImageIcon className="h-4 w-4" />
                           </div>
                         )}
                       </td>
-                      <td className="px-5 py-3.5 font-medium text-neutral-100">
+                      <td className="px-5 py-3.5 font-medium text-slate-900">
                         {student.sname}
                       </td>
-                      <td className="px-5 py-3.5 font-mono text-neutral-300">
+                      <td className="px-5 py-3.5 font-mono text-slate-600">
                         {student.phone}
                       </td>
-                      <td className="px-5 py-3.5 text-neutral-400">
+                      <td className="px-5 py-3.5 text-slate-500">
                         {formatDate(student.created_at)}
                       </td>
                       <td className="px-5 py-3.5 text-right">
@@ -565,21 +565,21 @@ export default function Home() {
                           <button
                             onClick={() => openEditModal(student)}
                             title="แก้ไข"
-                            className="rounded-lg p-1.5 text-neutral-400 transition hover:bg-amber-500/15 hover:text-amber-400 cursor-pointer"
+                            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
                           <button
                             onClick={() => setDeletingStudent(student)}
                             title="ลบ"
-                            className="rounded-lg p-1.5 text-neutral-400 transition hover:bg-red-500/15 hover:text-red-400 cursor-pointer"
+                            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
                           <button
                             onClick={() => setPrintingStudent(student)}
                             title="พิมพ์บัตรนักเรียน"
-                            className="rounded-lg p-1.5 text-neutral-400 transition hover:bg-amber-500/15 hover:text-amber-300 cursor-pointer"
+                            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-amber-50 hover:text-amber-600 cursor-pointer"
                           >
                             <Printer className="h-4 w-4" />
                           </button>
@@ -596,15 +596,15 @@ export default function Home() {
 
       {/* Create / Edit Modal */}
       {isFormOpen && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-amber-500/40 bg-neutral-900 p-6 shadow-2xl">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-amber-300">
+              <h2 className="text-lg font-bold text-slate-900">
                 {editingStudent ? 'แก้ไขข้อมูลนักศึกษา' : 'เพิ่มนักศึกษาใหม่'}
               </h2>
               <button
                 onClick={() => setIsFormOpen(false)}
-                className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200 cursor-pointer"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -612,8 +612,8 @@ export default function Home() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-amber-200/90">
-                  ชื่อ-นามสกุล <span className="text-red-500">*</span>
+                <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  ชื่อ-นามสกุล <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -621,13 +621,13 @@ export default function Home() {
                   value={sname}
                   onChange={(e) => setSname(e.target.value)}
                   placeholder="เช่น นาย สมชาย ใจดี"
-                  className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3.5 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-amber-200/90">
-                  เบอร์โทรศัพท์ <span className="text-red-500">*</span>
+                <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  เบอร์โทรศัพท์ <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="tel"
@@ -635,23 +635,23 @@ export default function Home() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="เช่น 0812345678"
-                  className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3.5 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-amber-200/90">
+                <label className="mb-1.5 block text-sm font-medium text-slate-700">
                   รูปภาพ (ย่อขนาดอัตโนมัติไม่เกิน 800KB)
                 </label>
                 {imagePreviewUrl ? (
-                  <div className="flex items-center gap-4 rounded-lg border border-amber-500/30 bg-neutral-950 p-3">
+                  <div className="flex items-center gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
                     <img
                       src={imagePreviewUrl}
                       alt="Preview"
-                      className="h-16 w-16 rounded-lg object-cover border border-amber-500/50"
+                      className="h-16 w-16 rounded-lg object-cover border border-slate-200"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium text-neutral-300">
+                      <p className="text-xs font-medium text-slate-700">
                         {imageBlob
                           ? `พร้อมอัปโหลด (~${getBlobSizeKB(imageBlob)} KB)`
                           : 'รูปภาพที่บันทึกไว้ใน Supabase Storage'}
@@ -662,28 +662,28 @@ export default function Home() {
                           setImageBlob(null);
                           setImagePreviewUrl(null);
                         }}
-                        className="mt-1 text-xs font-medium text-red-400 hover:text-red-300 cursor-pointer"
+                        className="mt-1 text-xs font-medium text-rose-600 hover:text-rose-700 cursor-pointer"
                       >
                         ลบรูปภาพ
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-neutral-700 bg-neutral-950/60 py-5 px-4 text-center transition hover:border-amber-400/70 hover:bg-red-950/20">
+                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50/50 py-5 px-4 text-center transition hover:border-indigo-400 hover:bg-indigo-50/30">
                     {compressing ? (
                       <>
-                        <Loader2 className="mb-1.5 h-6 w-6 animate-spin text-amber-400" />
-                        <span className="text-xs text-neutral-300">
+                        <Loader2 className="mb-1.5 h-6 w-6 animate-spin text-indigo-600" />
+                        <span className="text-xs text-slate-600">
                           กำลังย่อขนาดรูปภาพ...
                         </span>
                       </>
                     ) : (
                       <>
-                        <ImagePlus className="mb-1.5 h-6 w-6 text-amber-400/70" />
-                        <span className="text-xs font-medium text-neutral-300">
+                        <ImagePlus className="mb-1.5 h-6 w-6 text-slate-400" />
+                        <span className="text-xs font-medium text-slate-600">
                           คลิกเพื่อเลือกรูปภาพ
                         </span>
-                        <span className="mt-0.5 text-[11px] text-neutral-500">
+                        <span className="mt-0.5 text-[11px] text-slate-400">
                           ระบบจะลดขนาดให้ไม่เกิน 800KB อัตโนมัติ
                         </span>
                       </>
@@ -703,14 +703,14 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-2 text-sm font-medium text-neutral-200 hover:bg-neutral-700 cursor-pointer"
+                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-red-800 to-red-700 border border-amber-500/50 px-4 py-2 text-sm font-semibold text-amber-200 hover:from-red-700 hover:to-red-600 disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 cursor-pointer"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   {editingStudent ? 'บันทึกการแก้ไข' : 'เพิ่มข้อมูล'}
@@ -723,14 +723,14 @@ export default function Home() {
 
       {/* Delete Confirmation Modal */}
       {deletingStudent && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-2xl border border-red-500/40 bg-neutral-900 p-6 shadow-2xl">
-            <h2 className="mb-2 text-lg font-bold text-amber-300">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+            <h2 className="mb-2 text-lg font-bold text-slate-900">
               ยืนยันการลบข้อมูล
             </h2>
-            <p className="mb-6 text-sm text-neutral-300">
+            <p className="mb-6 text-sm text-slate-600">
               คุณต้องการลบข้อมูลของ{' '}
-              <span className="font-semibold text-amber-200">
+              <span className="font-semibold text-slate-900">
                 {deletingStudent.sname}
               </span>{' '}
               (รหัส #{deletingStudent.sid}) ใช่หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้
@@ -739,7 +739,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setDeletingStudent(null)}
-                className="rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-2 text-sm font-medium text-neutral-200 hover:bg-neutral-700 cursor-pointer"
+                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 ยกเลิก
               </button>
@@ -747,7 +747,7 @@ export default function Home() {
                 type="button"
                 disabled={deleting}
                 onClick={handleDelete}
-                className="inline-flex items-center gap-2 rounded-lg bg-red-700 border border-red-500/50 px-4 py-2 text-sm font-semibold text-white hover:bg-red-600 disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-60 cursor-pointer"
               >
                 {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
                 ลบข้อมูล
