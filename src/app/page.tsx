@@ -96,11 +96,26 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (session) {
-      fetchStudents();
-    } else {
-      setStudents([]);
-    }
+    if (!session) return;
+    let cancelled = false;
+
+    supabase
+      .from('student')
+      .select('*')
+      .order('sid', { ascending: true })
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (error) {
+          showToast('error', `โหลดข้อมูลไม่สำเร็จ: ${error.message}`);
+        } else {
+          setStudents(data || []);
+        }
+        setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [session]);
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
@@ -134,6 +149,7 @@ export default function Home() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
+    setStudents([]);
     showToast('success', 'ออกจากระบบแล้ว');
   };
 
